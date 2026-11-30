@@ -1,23 +1,98 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#090d1c"><title>Atrapa Estrellas</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Imperio — Simulador de Empresa</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090d1c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f7f8ff;touch-action:manipulation}body{background:radial-gradient(ellipse at 50% 0%,#1a2850 0%,#0c1227 48%,#070a15 100%)}#app{height:100%;height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 14px);gap:14px}header{display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;letter-spacing:3px;color:#9eb4d9;font-weight:800}.sound{border:1px solid #354263;background:#141d35;color:#dce8ff;border-radius:14px;padding:9px 12px;font-size:17px}h1{font-size:clamp(32px,9vw,48px);line-height:1;margin:3px 0 0;letter-spacing:-1.8px}.sub{color:#a9b7d5;font-size:14px;margin-top:8px}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.stat{background:#151d34;border:1px solid #273553;border-radius:17px;padding:11px 8px;text-align:center}.stat small{display:block;color:#92a4c7;font-size:10px;letter-spacing:1.4px;font-weight:800}.stat strong{display:block;font-size:24px;margin-top:3px;font-variant-numeric:tabular-nums}#arena{position:relative;flex:1;min-height:250px;overflow:hidden;border-radius:25px;border:1px solid #35456b;background:linear-gradient(180deg,rgba(30,48,86,.88),rgba(12,19,40,.96));box-shadow:inset 0 0 55px #090f24,0 15px 40px #0005;touch-action:pan-y}#arena:before,#arena:after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.45;width:2px;height:2px;top:15%;left:17%;box-shadow:70px 60px #fff,190px 18px #fff,260px 120px #fff,120px 190px #fff,310px 230px #fff,45px 270px #fff}#arena:after{top:40%;left:75%;opacity:.25;box-shadow:-110px 80px #fff,-230px 20px #fff,-70px 180px #fff}#hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;color:#c4d2ef;pointer-events:none;font-size:14px;line-height:1.6}.item{position:absolute;z-index:2;border:0;background:transparent;padding:0;display:grid;place-items:center;width:58px;height:58px;font-size:38px;filter:drop-shadow(0 5px 12px #0008);animation:pop .16s ease-out;touch-action:manipulation}@keyframes pop{from{transform:scale(.5)}to{transform:scale(1)}}#footer{display:flex;flex-direction:column;gap:9px}.primary{border:0;border-radius:17px;padding:16px 20px;background:linear-gradient(100deg,#70e5ff,#8d9dff);color:#071426;font-weight:900;font-size:17px;box-shadow:0 8px 25px #5bcfff35}.primary:active{transform:scale(.98)}.note{text-align:center;color:#8091b4;font-size:11px;line-height:1.4}.overlay{position:absolute;inset:0;z-index:5;background:#080d1ddd;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}.modal{width:100%;max-width:300px}.modal .emoji{font-size:48px}.modal h2{font-size:28px;margin:10px 0}.modal p{color:#aebbd7;line-height:1.5;font-size:14px;margin:0 0 20px}#toast{position:absolute;z-index:4;top:15px;left:50%;transform:translateX(-50%);background:#192746;color:#dff8ff;border:1px solid #426080;border-radius:20px;padding:8px 13px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}#toast.show{opacity:1}
-</style></head><body><div id="app">
-<header><div class="brand">MINI JUEGO · 01</div><button class="sound" id="sound" aria-label="Activar o desactivar sonido">🔊</button></header>
-<section><h1>Atrapa<br>Estrellas.</h1><div class="sub">Toca las estrellas. ¡Que no se escapen!</div></section>
-<section class="stats"><div class="stat"><small>PUNTOS</small><strong id="score">0</strong></div><div class="stat"><small>TIEMPO</small><strong id="time">30</strong></div><div class="stat"><small>RÉCORD</small><strong id="best">0</strong></div></section>
-<main id="arena" aria-label="Zona de juego"><div id="hint">⭐ Toca «Jugar» para empezar.<br>Consigue estrellas y evita los meteoritos.</div><div id="toast"></div></main>
-<footer id="footer"><button class="primary" id="start">Jugar</button><div class="note">⭐ +1 punto &nbsp; · &nbsp; 💎 +3 puntos &nbsp; · &nbsp; ☄️ −2 puntos</div></footer></div>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141d32;--panel2:#1a2740;--line:#2a3a58;--muted:#91a3c4;--text:#f4f7ff;--green:#72e0b0;--blue:#86b8ff;--gold:#ffd27a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{background:radial-gradient(ellipse at 50% -10%,#1b3155 0%,#0b1020 55%);touch-action:pan-y}button{font:inherit;cursor:pointer}#app{max-width:620px;margin:auto;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 15px) 16px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;gap:15px}
+header{display:flex;justify-content:space-between;align-items:center}.brand{font-size:11px;letter-spacing:2.5px;font-weight:900;color:#a9bedf}.save{font-size:11px;color:var(--green);background:#153329;border:1px solid #285c4a;padding:7px 10px;border-radius:20px}
+.hero{padding:7px 2px 0}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:800}.hero h1{font-size:clamp(31px,8vw,43px);line-height:1.04;letter-spacing:-1.5px;margin:7px 0}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:10px}.moneycard,.panel{background:linear-gradient(145deg,#17233a,#111a2d);border:1px solid var(--line);border-radius:19px;padding:14px}.moneycard small,.metric small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.2px}.moneycard strong{display:block;font-size:26px;letter-spacing:-.7px;margin-top:5px;font-variant-numeric:tabular-nums}.moneycard .positive{color:var(--green)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#111a2d;border:1px solid #243450;border-radius:15px;padding:11px 8px;text-align:center}.metric strong{display:block;margin-top:5px;font-size:18px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:2px 1px}.sectionhead h2{font-size:17px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
+.office{position:relative;overflow:hidden;min-height:164px;border:1px solid #344c70;border-radius:22px;padding:17px;background:linear-gradient(135deg,#203b5b,#172642 58%,#142037)}.office:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-60px;top:-90px;background:#8bbaff12}.office-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}.office h2{font-size:19px;margin:0}.level{font-size:10px;font-weight:900;letter-spacing:1px;color:#d6e7ff;background:#29476c;padding:7px 9px;border-radius:20px}.office p{font-size:12px;color:#b8c9e2;max-width:330px;line-height:1.5;margin:8px 0 14px;position:relative;z-index:1}.office-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}.workers{font-size:12px;color:#d6e2f5}.workbtn,.buybtn,.tab{border:0;border-radius:13px;font-weight:850}.workbtn{background:linear-gradient(100deg,#80e5bd,#a9efc9);color:#09251c;padding:13px 15px;box-shadow:0 6px 20px #5ee0ad26}.workbtn:active,.buybtn:active{transform:scale(.98)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#0d1628;padding:5px;border:1px solid #243450;border-radius:16px}.tab{padding:10px 4px;background:transparent;color:#93a5c5;font-size:12px}.tab.active{background:#263b5d;color:#f3f7ff}
+.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;gap:11px;background:#141e33;border:1px solid #293a58;border-radius:16px;padding:12px}.itemicon{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:#243956;display:grid;place-items:center;font-size:22px}.iteminfo{min-width:0;flex:1}.iteminfo b{display:block;font-size:13px}.iteminfo small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:4px}.buybtn{padding:10px 11px;background:#29476c;color:#eaf3ff;font-size:11px;min-width:82px}.buybtn:disabled{opacity:.38;cursor:not-allowed}.buybtn em{display:block;font-style:normal;color:#c0d8f7;margin-top:3px;font-size:10px}
+.notice{color:#8799b9;font-size:11px;line-height:1.5;text-align:center;padding:0 8px}.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 25px);transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#213b54;border:1px solid #426487;border-radius:20px;padding:10px 15px;font-size:12px;z-index:10;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{padding:24px 15px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;background:#141e33;border:1px dashed #30415f;border-radius:16px}
+@media(min-width:540px){#app{padding-left:22px;padding-right:22px}.moneycard strong{font-size:29px}}
+</style>
+</head>
+<body><div id="app">
+<header><div class="brand">IMPERIO · SIMULADOR DE EMPRESA</div><div class="save" id="saveState">● Guardado</div></header>
+<section class="hero"><div class="eyebrow">TU HISTORIA EMPRESARIAL</div><h1>De una idea a un imperio.</h1><p>Empieza con poco, consigue clientes, contrata talento y construye una gran compañía.</p></section>
+<section class="money">
+ <div class="moneycard"><small>CAPITAL DISPONIBLE</small><strong id="cash">$120</strong></div>
+ <div class="moneycard"><small>INGRESOS POR MINUTO</small><strong class="positive" id="income">$0</strong></div>
+</section>
+<section class="metrics">
+ <div class="metric"><small>NIVEL</small><strong id="level">1</strong></div>
+ <div class="metric"><small>EMPLEADOS</small><strong id="staff">0</strong></div>
+ <div class="metric"><small>CLIENTES</small><strong id="clients">0</strong></div>
+</section>
+<section class="office">
+ <div class="office-top"><div><h2 id="companyName">Tu pequeña empresa</h2><div style="font-size:11px;color:#b6c8e4;margin-top:5px" id="stage">Etapa: Emprendedor</div></div><div class="level" id="rank">NIVEL 1</div></div>
+ <p id="officeText">Tu primera oficina es pequeña, pero aquí puede comenzar algo enorme. Consigue tu primer contrato para poner el negocio en marcha.</p>
+ <div class="office-bottom"><div class="workers" id="workerText">👤 Solo tú, por ahora</div><button class="workbtn" id="contract">＋ Completar contrato<br><span style="font-size:10px;font-weight:650">Ganar $35–$55</span></button></div>
+</section>
+<div class="sectionhead"><h2 id="panelTitle">Haz crecer tu empresa</h2><span id="panelHint">Invierte con cabeza</span></div>
+<nav class="tabs" aria-label="Secciones"><button class="tab active" data-tab="upgrades">Mejoras</button><button class="tab" data-tab="team">Equipo</button><button class="tab" data-tab="departments">Departamentos</button></nav>
+<section class="list" id="content"></section>
+<div class="notice">El progreso se guarda automáticamente en este dispositivo. Los ingresos continúan mientras juegas.</div>
+</div><div class="toast" id="toast"></div>
 <script>
-(()=>{const arena=document.getElementById('arena'),scoreEl=document.getElementById('score'),timeEl=document.getElementById('time'),bestEl=document.getElementById('best'),startBtn=document.getElementById('start'),hint=document.getElementById('hint'),soundBtn=document.getElementById('sound'),toast=document.getElementById('toast');let score=0,time=30,running=false,spawnTimer=null,clock=null,sound=true,audio=null,best=Number(localStorage.getItem('starBest')||0);bestEl.textContent=best;
-function beep(freq=600,duration=.07,type='sine'){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.07,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
-function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),650)}function clearItems(){arena.querySelectorAll('.item').forEach(n=>n.remove())}function update(){scoreEl.textContent=score;timeEl.textContent=time}
-function endGame(){running=false;clearInterval(spawnTimer);clearInterval(clock);clearItems();const record=score>best;if(record){best=score;localStorage.setItem('starBest',best);bestEl.textContent=best}const overlay=document.createElement('div');overlay.className='overlay';overlay.innerHTML='<div class="modal"><div class="emoji">🏆</div><h2>¡Partida terminada!</h2><p>Conseguiste <b>'+score+' puntos</b>.<br>'+(record?'¡Nuevo récord!':'¿Puedes superar tu marca?')+'</p><button class="primary" id="again" style="width:100%">Jugar otra vez</button></div>';arena.appendChild(overlay);startBtn.textContent='Jugar otra vez';startBtn.disabled=false}
-function makeItem(){if(!running)return;const r=Math.random(),bad=r<.18,gem=!bad&&r>.82,el=document.createElement('button');el.className='item';el.type='button';el.textContent=bad?'☄️':gem?'💎':'⭐';el.setAttribute('aria-label',bad?'Meteorito':gem?'Gema':'Estrella');el.style.left=Math.random()*Math.max(0,arena.clientWidth-58)+'px';el.style.top=Math.random()*Math.max(0,arena.clientHeight-58)+'px';el.addEventListener('pointerdown',e=>{e.preventDefault();if(!running)return;const v=bad?-2:gem?3:1;score=Math.max(0,score+v);update();beep(bad?170:gem?950:650,bad?.13:.07,bad?'triangle':'sine');showToast(bad?'¡Meteorito! −2':gem?'¡Gema! +3':'+1');el.remove()},{once:true});arena.appendChild(el);setTimeout(()=>el.remove(),1450)}
-function startGame(){clearInterval(spawnTimer);clearInterval(clock);arena.querySelectorAll('.overlay').forEach(n=>n.remove());clearItems();score=0;time=30;running=true;hint.style.display='none';startBtn.textContent='Jugando…';startBtn.disabled=true;update();makeItem();spawnTimer=setInterval(makeItem,620);clock=setInterval(()=>{time--;update();if(time<=0)endGame()},1000)}
-startBtn.addEventListener('click',()=>{if(!running)startGame()});arena.addEventListener('click',e=>{if(e.target&&e.target.id==='again')startGame()});soundBtn.addEventListener('click',()=>{sound=!sound;soundBtn.textContent=sound?'🔊':'🔇';if(sound)beep(650,.07)});
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.floor(n).toLocaleString('es-ES');
+const defaults={cash:120,clients:0,contracts:0,level:1,staff:0,upgrades:{desk:0,marketing:0,software:0},departments:[],last:Date.now()};
+let s;try{s={...defaults,...JSON.parse(localStorage.getItem('imperioSave')||'{}')};s.upgrades={...defaults.upgrades,...(s.upgrades||{})};s.departments=s.departments||[]}catch(e){s={...defaults,upgrades:{...defaults.upgrades},departments:[]}}
+let active='upgrades',toastTimer;
+const upgrades=[
+ {id:'desk',icon:'🖥️',name:'Puestos de trabajo',desc:'Mejora el equipo y aumenta el valor de cada contrato.',base:90,effect:l=>'+$8 por contrato por nivel'},
+ {id:'marketing',icon:'📣',name:'Marketing',desc:'Consigue más clientes y aumenta tus oportunidades.',base:130,effect:l=>'+$4 de ingreso/min por nivel'},
+ {id:'software',icon:'⚙️',name:'Herramientas profesionales',desc:'Trabaja mejor y genera ingresos pasivos.',base:180,effect:l=>'+$7 de ingreso/min por nivel'}
+];
+const jobs=[
+ {name:'Asistente',icon:'🧑‍💼',desc:'Te ayuda con las tareas y genera ingresos constantes.',cost:160,rate:5},
+ {name:'Vendedor',icon:'🤝',desc:'Busca clientes y consigue nuevos contratos.',cost:320,rate:11},
+ {name:'Especialista',icon:'🧑‍💻',desc:'Aporta experiencia y mejora la productividad.',cost:620,rate:22},
+ {name:'Gerente',icon:'📋',desc:'Coordina el equipo y aumenta los ingresos.',cost:1200,rate:42}
+];
+const departments=[
+ {id:'sales',name:'Departamento de ventas',icon:'📈',desc:'Un equipo dedicado a conseguir contratos.',cost:650,rate:38,need:2},
+ {id:'tech',name:'Departamento tecnológico',icon:'💡',desc:'Desarrolla servicios y productos propios.',cost:1400,rate:90,need:4},
+ {id:'research',name:'Investigación e innovación',icon:'🔬',desc:'Abre oportunidades de alto valor.',cost:3200,rate:210,need:7},
+ {id:'international',name:'Expansión internacional',icon:'🌎',desc:'Lleva tu compañía a nuevos mercados.',cost:7500,rate:520,need:11}
+];
+function rate(){return s.staff*5+s.upgrades.marketing*4+s.upgrades.software*7+s.departments.reduce((a,id)=>a+(departments.find(d=>d.id===id)?.rate||0),0)}
+function contractValue(){return 35+s.upgrades.desk*8+s.level*3}
+function stage(){if(s.level>=15)return 'Gran corporación';if(s.level>=10)return 'Compañía internacional';if(s.level>=6)return 'Empresa mediana';if(s.level>=3)return 'Pequeña empresa';return 'Emprendedor'}
+function save(){s.last=Date.now();localStorage.setItem('imperioSave',JSON.stringify(s));$('saveState').textContent='● Guardado'}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1700)}
+function renderTop(){
+ $('cash').textContent=fmt(s.cash);$('income').textContent=fmt(rate()*60);$('level').textContent=s.level;$('staff').textContent=s.staff;$('clients').textContent=s.clients;
+ $('rank').textContent='NIVEL '+s.level;$('stage').textContent='Etapa: '+stage();
+ $('companyName').textContent=s.level>=10?'Imperio Global':s.level>=6?'Tu gran compañía':s.level>=3?'Tu empresa en crecimiento':'Tu pequeña empresa';
+ $('officeText').textContent=s.level>=10?'Has construido una compañía enorme. Sigue innovando para dominar nuevos mercados.':s.level>=6?'Tu empresa ya tiene estructura y varios equipos. El siguiente paso es expandirte.':s.level>=3?'El negocio empieza a despegar. Invierte en personas y nuevas áreas para crecer.':'Tu primera oficina es pequeña, pero aquí puede comenzar algo enorme. Consigue contratos y reinvierte tus ganancias.';
+ $('workerText').textContent=s.staff? '👥 '+s.staff+' empleado'+(s.staff===1?'':'s')+' en tu equipo':'👤 Solo tú, por ahora';
+}
+function card(icon,name,desc,cost,disabled,label,action){const el=document.createElement('article');el.className='item';const info=document.createElement('div');info.className='iteminfo';const b=document.createElement('b');b.textContent=name;const small=document.createElement('small');small.textContent=desc;info.append(b,small);const ico=document.createElement('div');ico.className='itemicon';ico.textContent=icon;const btn=document.createElement('button');btn.className='buybtn';btn.disabled=disabled;btn.innerHTML=label+'<em>'+fmt(cost)+'</em>';btn.addEventListener('click',action);el.append(ico,info,btn);return el}
+function render(){
+ renderTop();const root=$('content');root.innerHTML='';
+ if(active==='upgrades'){
+  upgrades.forEach(u=>{const n=s.upgrades[u.id],cost=Math.floor(u.base*Math.pow(1.65,n));root.append(card(u.icon,u.name+' · Nv. '+n,u.desc+' '+u.effect(n),cost,s.cash<cost,'Mejorar',()=>{if(s.cash<cost)return;s.cash-=cost;s.upgrades[u.id]++;save();render();toast(u.name+' mejorado')}))});
+ }else if(active==='team'){
+  jobs.forEach(j=>{const cost=Math.floor(j.cost*Math.pow(1.48,Math.max(0,s.staff-(jobs.indexOf(j)))));root.append(card(j.icon,'Contratar '+j.name,j.desc+' +'+j.rate+' ingresos/min.',cost,s.cash<cost,'Contratar',()=>{if(s.cash<cost)return;s.cash-=cost;s.staff++;save();render();toast(j.name+' contratado')}))});
+ }else{
+  departments.forEach(d=>{const owned=s.departments.includes(d.id),locked=s.level<d.need;root.append(card(d.icon,d.name,locked?'Se desbloquea en el nivel '+d.need+'. '+d.desc:owned?'Departamento activo. Genera '+fmt(d.rate)+'/min.':d.desc+' +'+fmt(d.rate)+'/min.',d.cost,owned||locked||s.cash<d.cost,owned?'Activo':locked?'Bloqueado':'Abrir',()=>{if(owned||locked||s.cash<d.cost)return;s.cash-=d.cost;s.departments.push(d.id);save();render();toast('¡Nuevo departamento abierto!')}))});
+ }
+}
+function updateLevel(){const next=100+(s.level-1)*180;if(s.contracts>=next){s.level++;toast('¡Subiste al nivel '+s.level+'! '+stage());}}
+$('contract').addEventListener('click',()=>{const gain=contractValue()+Math.floor(Math.random()*21);s.cash+=gain;s.contracts++;s.clients+=Math.random()<.45?1:0;updateLevel();save();render();toast('Contrato completado: +'+fmt(gain))});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));$('panelTitle').textContent=active==='upgrades'?'Haz crecer tu empresa':active==='team'?'Construye tu equipo':'Abre nuevas áreas';$('panelHint').textContent=active==='upgrades'?'Invierte con cabeza':active==='team'?'El talento impulsa el negocio':'Expande tus operaciones';render()}));
+const elapsed=Math.min(3600,Math.max(0,(Date.now()-(s.last||Date.now()))/1000));if(elapsed>5&&rate()>0){s.cash+=rate()*elapsed/60;toast('Ingresos acumulados mientras no jugabas: '+fmt(rate()*elapsed/60))}
+setInterval(()=>{s.cash+=rate()/60;renderTop();save()},1000);
+render();save();
 })();
 </script></body></html>
